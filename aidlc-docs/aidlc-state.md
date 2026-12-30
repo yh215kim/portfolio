@@ -17,4 +17,4 @@
 ### CONSTRUCTION PHASE
 - [x] 구현
 - [x] 코드 검토
-- [-] 마무리
+- [x] 마무리
