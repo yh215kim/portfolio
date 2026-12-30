@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 이 페이지는 다른 사이트로 데이터를 보낼 수 없게 막아 둔다. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' blob:; media-src blob:; frame-src blob:; base-uri 'none'; form-action 'none'">
+  <title>업적 포트폴리오</title>
+  <meta name="description" content="프로젝트와 발표 등 업적을 모은 포트폴리오">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1>업적 포트폴리오</h1>
+    <div class="actions">
+      <button type="button" id="rescan" hidden>다시 읽기</button>
+      <button type="button" id="leave" hidden>공개 화면 보기</button>
+      <button type="button" id="connect">내 폴더 연결</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <div class="bar">
+      <p id="count" aria-live="polite"></p>
+      <div class="sort">
+        <label for="sort-key">정렬</label>
+        <select id="sort-key">
+          <option value="date">날짜</option>
+          <option value="title">이름</option>
+          <option value="size" hidden disabled>크기</option>
+        </select>
+        <button type="button" id="sort-direction"></button>
+      </div>
+    </div>
+    <ul id="list" class="grid"></ul>
+    <p id="empty" class="empty" hidden></p>
+  </main>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="detail-head">
+      <h2 id="detail-title"></h2>
+      <button type="button" id="close">닫기</button>
+    </div>
+    <div id="detail-body"></div>
+  </dialog>
+  <noscript>이 페이지를 보려면 JavaScript를 켜 주세요.</noscript>
+</body>
+</html>
