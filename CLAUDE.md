@@ -17,3 +17,9 @@
 - 화면과 공개 명령이 함께 쓰는 규칙은 `site/lib.js`에만 둔다.
 - `site/`에 파일을 추가하면 `tools/check.mjs`의 허용 목록도 고친다.
 - 코드를 바꾸면 `npm test`를 실행한다.
+
+## Document & Search Efficiency
+
+- Source documents stay in Markdown (`.md`).
+- When indexing or packaging context for agents, separate metadata (YAML frontmatter / path index) from body content to minimize unnecessary context loading.
+- Do not auto-convert `.md` files into `.adf` without explicit instruction and confirmed schema.
