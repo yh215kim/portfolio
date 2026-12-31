@@ -7,7 +7,7 @@ import sharp from 'sharp';
 
 export async function makeSamples() {
   const base = await mkdtemp(path.join(os.tmpdir(), 'portfolio-test-'));
-  const source = path.join(base, '업적자료');
+  const source = path.join(base, '포트폴리오자료');
   const put = async (name, data) => {
     const file = path.join(source, name);
     await mkdir(path.dirname(file), { recursive: true });

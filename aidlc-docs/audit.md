@@ -17,7 +17,7 @@
 ## 기획 검토 - 위임
 **Timestamp**: 2026-12-30T10:33:47Z
 **User Input**: "승인."
-**AI Response**: "codex에게 기획 검토 위임, 실행 이름: 업적 포트폴리오 기획 검토 12-30 19:33"
+**AI Response**: "codex에게 기획 검토 위임, 실행 이름: 포트폴리오 기획 검토 12-30 19:33"
 **Context**: INCEPTION - 기획 검토
 
 ---
@@ -57,7 +57,7 @@
 ## 코드 검토 - 위임
 **Timestamp**: 2026-12-30T10:44:29Z
 **User Input**: "저도 검토해." (음성 인식 결과)
-**AI Response**: "codex에게 코드 검토 위임, 실행 이름: 업적 포트폴리오 코드 검토 12-30 19:44. Claude도 따로 검토"
+**AI Response**: "codex에게 코드 검토 위임, 실행 이름: 포트폴리오 코드 검토 12-30 19:44. Claude도 따로 검토"
 **Context**: CONSTRUCTION - 코드 검토
 
 ---

@@ -36,7 +36,7 @@ before(async () => {
     window.showDirectoryPicker = async (options) => {
       window.pickerCalls.push(options);
       if (window.pickerError) throw new DOMException('시험', window.pickerError);
-      return (await navigator.storage.getDirectory()).getDirectoryHandle('업적자료', { create: true });
+      return (await navigator.storage.getDirectory()).getDirectoryHandle('포트폴리오자료', { create: true });
     };
   });
 });
@@ -49,7 +49,7 @@ after(async () => {
 async function copyToBrowser(name) {
   const data = (await readFile(path.join(samples.source, name))).toString('base64');
   await page.evaluate(async ([parts, text]) => {
-    let folder = await (await navigator.storage.getDirectory()).getDirectoryHandle('업적자료', { create: true });
+    let folder = await (await navigator.storage.getDirectory()).getDirectoryHandle('포트폴리오자료', { create: true });
     for (const part of parts.slice(0, -1)) folder = await folder.getDirectoryHandle(part, { create: true });
     const file = await folder.getFileHandle(parts.at(-1), { create: true });
     const writer = await file.createWritable();
@@ -58,7 +58,7 @@ async function copyToBrowser(name) {
   }, [name.split(/[\\/]/), data]);
 }
 
-test('방문자는 공개 업적의 소개만 본다', async () => {
+test('방문자는 공개 항목의 소개만 본다', async () => {
   await page.goto(url);
   await page.waitForSelector('.card');
   assert.deepEqual(await titles(), ['졸업작품 발표', '영상만', '문서만']);
@@ -84,7 +84,7 @@ test('휴대폰 크기에서 옆으로 넘치지 않는다', async () => {
   await page.setViewportSize({ width: 1200, height: 860 });
 });
 
-test('폴더를 연결하면 모든 업적과 대표 이미지를 본다', async () => {
+test('폴더를 연결하면 모든 항목과 대표 이미지를 본다', async () => {
   for (const entry of await readdir(samples.source, { recursive: true, withFileTypes: true })) {
     if (entry.isFile()) await copyToBrowser(path.relative(samples.source, path.join(entry.parentPath, entry.name)));
   }
@@ -121,10 +121,10 @@ test('파일을 보고 내려받는다', async () => {
 });
 
 test('추가한 자료는 다시 읽기를 누르면 나타난다', async () => {
-  await samples.put('새 업적/메모.txt', '새 자료');
-  await copyToBrowser('새 업적/메모.txt');
+  await samples.put('새 항목/메모.txt', '새 자료');
+  await copyToBrowser('새 항목/메모.txt');
   await page.click('#rescan');
-  await card('새 업적').waitFor();
+  await card('새 항목').waitFor();
   assert.equal(await page.locator('.card').count(), 7);
 });
 
@@ -142,7 +142,7 @@ test('취소, 권한 거부, 사라진 폴더, 미지원 브라우저를 안내�
   await page.evaluate(() => { window.pickerError = 'NotAllowedError'; });
   await page.click('#connect');
   await notice('접근을 허용해 주세요');
-  await page.evaluate(async () => (await navigator.storage.getDirectory()).removeEntry('업적자료', { recursive: true }));
+  await page.evaluate(async () => (await navigator.storage.getDirectory()).removeEntry('포트폴리오자료', { recursive: true }));
   await page.click('#rescan');
   await notice('폴더를 다시 골라 주세요');
   assert.deepEqual(errors, []);

@@ -1,4 +1,4 @@
-// 공개로 표시한 업적의 소개와 줄인 대표 이미지만 배포 폴더에 만든다. GitHub에는 올리지 않는다.
+// 공개로 표시한 항목의 소개와 줄인 대표 이미지만 배포 폴더에 만든다. GitHub에는 올리지 않는다.
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, realpath, rename, rm, stat, writeFile } from 'node:fs/promises';
@@ -42,7 +42,7 @@ async function collect(directory, prefix, files, skipped) {
   }
 }
 
-/** 업적 폴더만 읽는다. 폴더 없이 놓인 파일은 항상 비공개라서 볼 필요가 없다. */
+/** 항목 폴더만 읽는다. 폴더 없이 놓인 파일은 항상 비공개라서 볼 필요가 없다. */
 export async function scan(source) {
   const items = [];
   const skipped = [];
@@ -160,23 +160,23 @@ async function main() {
   let source = given && path.resolve(given);
   if (!source) {
     source = JSON.parse(await readFile(configFile, 'utf8').catch(() => '{}')).source;
-    if (!source) throw new Error('처음 한 번은 자료 폴더를 알려 주세요.\n예: npm run publish:prepare -- "D:\\업적자료"');
+    if (!source) throw new Error('처음 한 번은 자료 폴더를 알려 주세요.\n예: npm run publish:prepare -- "D:\\포트폴리오자료"');
   }
   const result = await publish(source, path.join(REPO, 'site'));
   if (given) await writeFile(configFile, `${JSON.stringify({ source }, null, 2)}\n`);
 
-  console.log(`공개할 업적 ${result.published.length}개`);
+  console.log(`공개할 항목 ${result.published.length}개`);
   for (const entry of result.published) {
     console.log(`- ${entry.title} (${entry.date || '날짜 없음'}) / 대표 이미지: ${result.covers.get(entry) ?? '없음, 제목만 표시'}`);
   }
   console.log('\n지난번과 달라진 점');
   console.log(result.changes.map((change) => `- ${change.type}: ${change.title}`).join('\n') || '- 없음');
   if (result.blocked.length) {
-    console.log('\n확인이 필요해 공개하지 않은 업적');
+    console.log('\n확인이 필요해 공개하지 않은 항목');
     for (const item of result.blocked) console.log(`- ${item.folder}: ${item.problems.join(' ')}`);
   }
   if (result.skipped.length) console.log(`\n읽지 못해 건너뛴 항목\n${result.skipped.map((name) => `- ${name}`).join('\n')}`);
-  console.log(`\n비공개 업적 폴더 ${result.privateCount}개는 포함하지 않았습니다.`);
+  console.log(`\n비공개 항목 폴더 ${result.privateCount}개는 포함하지 않았습니다.`);
   if (result.problems.length) throw new Error(`배포 폴더에 문제가 있습니다.\n${result.problems.join('\n')}`);
   console.log('아직 GitHub에 올리지 않았습니다. npm start로 화면과 이미지를 확인해 주세요.');
 }

@@ -3,7 +3,7 @@
 ## Project Information
 - **Workflow**: project-guide
 - **Project Type**: Greenfield
-- **Request**: PC 폴더의 업적 자료를 보고 정렬하며, 고른 업적의 소개만 공개하는 웹페이지
+- **Request**: PC 폴더의 항목 자료를 보고 정렬하며, 고른 항목의 소개만 공개하는 웹페이지
 - **Start Date**: 2026-12-30T10:22:18Z
 - **Current Stage**: CONSTRUCTION - 마무리
 - **Next Stage**: -

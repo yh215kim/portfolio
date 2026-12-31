@@ -25,7 +25,7 @@ const readAll = async () => {
   return { files, text: (await Promise.all(files.map((file) => readFile(file, 'latin1')))).join('') + files.map((file) => path.relative(site, file)).join() };
 };
 
-test('공개 업적의 소개만 만들고 비공개 내용은 남기지 않는다', async () => {
+test('공개 항목의 소개만 만들고 비공개 내용은 남기지 않는다', async () => {
   const result = await publish(samples.source, site);
   assert.deepEqual(result.published.map((entry) => entry.title), ['졸업작품 발표', '영상만', '문서만']);
   assert.deepEqual(result.published.map((entry) => Boolean(entry.image)), [true, true, false]);
@@ -64,7 +64,7 @@ test('배포 폴더와 Git에 섞인 원본을 찾아낸다', async () => {
   await writeFile(path.join(site, 'data/images/원본.jpg'), 'x');
   assert.equal((await checkSite(site)).length, 2);
   assert.equal(checkNames(['site/app.js', 'README.md', 'tools/check.mjs', 'aidlc-docs/inception/기획/prd.md']).length, 0);
-  assert.equal(checkNames(['발표.pptx', 'site/data/images/원본.jpg', '업적/소개.md', 'publish.local.json', '비공개자료.md', 'aidlc-docs/자료.md']).length, 6);
+  assert.equal(checkNames(['발표.pptx', 'site/data/images/원본.jpg', '항목/소개.md', 'publish.local.json', '비공개자료.md', 'aidlc-docs/자료.md']).length, 6);
 });
 
 test('지정한 대표 이미지를 읽을 수 없으면 다른 사진을 대신 공개하지 않는다', async () => {

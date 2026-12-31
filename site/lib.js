@@ -80,8 +80,8 @@ function localDate(ms) {
 }
 
 /**
- * 업적 하나를 만든다.
- * files: [{ path, name, size, mtime, ... }] (path는 업적 폴더 기준, 구분자는 /)
+ * 항목 하나를 만든다.
+ * files: [{ path, name, size, mtime, ... }] (path는 항목 폴더 기준, 구분자는 /)
  */
 export function buildAchievement({ name, isFolder, files, intro = null, problems = [] }) {
   const sorted = [...files].sort((a, b) => compareText(a.path, b.path));

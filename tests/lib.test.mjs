@@ -25,7 +25,7 @@ test('형식이 틀리거나 표시가 없으면 공개하지 않는다', () => 
   assert.ok(build(null, [file('소개.md.txt')]).problems.length);
 });
 
-test('여러 파일을 업적 하나로 묶고 대표 이미지 순서를 정한다', () => {
+test('여러 파일을 항목 하나로 묶고 대표 이미지 순서를 정한다', () => {
   const files = [file('영상.mp4', 5), file('b/2.png', 9), file('10.jpg', 1), file('2.jpg', 2), file('문서.pptx', 3)];
   const item = build('대표이미지: 영상.mp4', files);
   assert.equal(item.files.length, 5);
@@ -35,7 +35,7 @@ test('여러 파일을 업적 하나로 묶고 대표 이미지 순서를 정한
   assert.deepEqual(build(null, [file('문서.pptx')]).covers, []);
 });
 
-test('파일 하나인 업적은 확장자를 뺀 이름을 쓴다', () => {
+test('파일 하나인 항목은 확장자를 뺀 이름을 쓴다', () => {
   const item = buildAchievement({ name: '자격증.v2.pdf', isFolder: false, files: [file('자격증.v2.pdf', Date.parse('2026-05-05T12:00:00'))] });
   assert.equal(item.title, '자격증.v2');
   assert.equal(item.date, '2026-05-05');

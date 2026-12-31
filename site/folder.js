@@ -44,7 +44,7 @@ async function collect(directory, prefix, files, skipped, signal) {
   }
 }
 
-/** 폴더 전체를 읽어 업적 목록과 읽지 못한 항목을 돌려준다. */
+/** 폴더 전체를 읽어 항목 목록과 읽지 못한 자료를 돌려준다. */
 export async function scanFolder(root, signal) {
   const items = [];
   const skipped = [];

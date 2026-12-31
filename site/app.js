@@ -129,11 +129,11 @@ function render() {
     return row;
   }));
 
-  $('count').textContent = state.local ? `내 폴더의 업적 ${items.length}개` : `공개한 업적 ${items.length}개`;
+  $('count').textContent = state.local ? `내 폴더의 항목 ${items.length}개` : `공개한 항목 ${items.length}개`;
   $('empty').hidden = items.length > 0;
   $('empty').textContent = state.local
-    ? '폴더에 업적이 없습니다. 자료를 넣고 다시 읽기를 눌러 주세요.'
-    : '아직 공개한 업적이 없습니다.';
+    ? '폴더에 항목이 없습니다. 자료를 넣고 다시 읽기를 눌러 주세요.'
+    : '아직 공개한 항목이 없습니다.';
   $('rescan').hidden = !state.local;
   $('leave').hidden = !state.local;
   $('connect').textContent = state.local ? '다른 폴더 연결' : '내 폴더 연결';
@@ -273,7 +273,7 @@ async function showPublic() {
     if (!response.ok) throw new Error();
     items = await response.json();
   } catch {
-    message = '업적을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.';
+    message = '항목을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.';
   }
   if (signal.aborted) return;
   state.local = false;
